@@ -7,11 +7,12 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      id-token: write
     uses: croct-tech/shared-public-configs/.github/workflows/publish-public-npm-package.yml@master
     with:
       prepare-script: >-
         cp package.json README.md build/ &&
         cd build &&
         sed -i -e "s~\"version\": \"0.0.0-dev\"~\"version\": \"${GITHUB_REF##*/}\"~" package.json
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
